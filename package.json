@@ -62,7 +62,7 @@
 		"vite": "^8.3.0"
 	},
 	"dependencies": {
-		"yaxa-svelte": "2.8.1",
+		"yaxa-svelte": "2.10.0",
 		"zod": "^4.6.5"
 	},
 	"imports": {

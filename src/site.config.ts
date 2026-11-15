@@ -15,6 +15,13 @@ export const siteConfig = defineSiteConfig({
 		isAccessibleForFree: true,
 		badge: 'MIT Open Source'
 	},
+	author: {
+		name: 'FunctionalFrost',
+		github: 'https://github.com/FuntionalFrost'
+	},
+	socials: {
+		github: 'https://github.com/FuntionalFrost/edge-telemetry-bench'
+	},
 	theme: {
 		defaultMode: 'dark',
 		primaryColor: 'cyan',
