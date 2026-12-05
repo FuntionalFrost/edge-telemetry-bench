@@ -217,7 +217,13 @@ export const networkJitterSchema = z.strictObject({
 	pingJitterMs: z.number(),
 	minPingMs: z.number(),
 	maxPingMs: z.number(),
-	packetStability: z.enum(['Ultra Stable', 'Low Jitter', 'Moderate Variance', 'High Jitter'])
+	packetStability: z.enum([
+		'Ultra Stable',
+		'Low Jitter',
+		'Moderate Variance',
+		'High Jitter',
+		'Unreachable'
+	])
 });
 
 export const longTasksSchema = z.strictObject({

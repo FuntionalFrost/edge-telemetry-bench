@@ -17,7 +17,7 @@
 
 ## Overview
 
-**`edge-telemetry-bench`** is a high-precision diagnostic and adversarial inspection tool built with **SvelteKit**, **Svelte 5 Runes**, **Tailwind CSS v4**, and **`@lucide/svelte`**. It stress-tests and interrogates edge execution environments (such as Vercel Edge Functions, AWS Lambda@Edge, and Cloudflare Isolates) to measure runtime boundaries, side-channel timing limits, state isolation, and security controls in real time over an asynchronous NDJSON stream.
+**`edge-telemetry-bench`** is a high-precision diagnostic and adversarial inspection tool built with **SvelteKit**, **Svelte 5 Runes**, **Tailwind CSS v4**, and **`@lucide/svelte`**. It stress-tests and interrogates serverless JavaScript execution environments (configured for Vercel Node.js 24 Serverless Functions, with an optional standalone Node.js adapter) to measure runtime boundaries, side-channel timing limits, state isolation, and security controls in real time over an asynchronous NDJSON stream.
 
 Built upon a **Hybrid Declarative Vector Registry** and universal reactive state engine (`telemetry.svelte.ts`), `edge-telemetry-bench` surfaces critical metrics regarding multi-tenant security, Spectre side-channels, JIT privileges, microarchitectural cache jitter, hardware exposure, and client privacy farbling.
 
@@ -45,10 +45,10 @@ The dashboard continuously streams and analyzes **27 vectors** across 6 domain c
 | **14** | **Outbound Egress Pipeline**  | Egress & DNS        | Outbound internet egress firewall status (`OPEN` vs `FIREWALLED`), gateway ping RTT      |
 | **15** | **Multi-Resolver DNS Mesh**   | Egress & DNS        | Concurrent HEAD latency to Cloudflare (`1.1.1.1`), Google (`8.8.8.8`), Quad9 (`9.9.9.9`) |
 | **16** | **Network Surveillance**      | Egress & DNS        | Leaked client IP headers, proxy routing hops (Direct vs Multi-Hop), anonymity score      |
-| **17** | **Concurrency & Event Loop**  | Server Isolates     | Microtask event loop scheduling lag (`ms`), synchronous CPU burn ops (20ms)              |
+| **17** | **Concurrency & Event Loop**  | Server Isolates     | Macrotask event loop scheduling lag (`ms`), synchronous CPU burn ops (20ms)              |
 | **18** | **Client Privacy Matrix**     | Client Forensics    | Web Audio farbling detection, system font metrics count, CPU cores, WebGL GPU unmask     |
 | **19** | **Client Hints (UA-CH)**      | Client Forensics    | High-entropy User-Agent Client Hints (`platform`, `architecture`, `bitness`)             |
-| **20** | **Network Connection API**    | Client Forensics    | Effective connection type (4G/5G/WiFi), downlink bandwidth (`MB/s`), client RTT          |
+| **20** | **Network Connection API**    | Client Forensics    | Effective connection type (4G/5G/WiFi), downlink bandwidth (`Mbps`), client RTT          |
 | **21** | **Subresource Timing**        | Client Forensics    | PerformanceResourceTiming asset count, average TTFB (`ms`), transfer volume (`MB`)       |
 | **22** | **WebRTC ICE Discovery**      | Client Forensics    | Interactive Connectivity Establishment (ICE) candidate gathering duration & types        |
 | **23** | **Network Packet Jitter**     | Client Forensics    | Ping jitter variance (`ms`), min-max ping range, stability rating classification         |
@@ -72,12 +72,12 @@ The dashboard continuously streams and analyzes **27 vectors** across 6 domain c
 ## Tech Stack
 
 - **Framework:** [SvelteKit](https://kit.svelte.dev/) (Svelte 5 Runes API)
-- **Adapter:** [@sveltejs/adapter-vercel](https://github.com/sveltejs/kit/tree/main/packages/adapter-vercel) (Vercel Serverless & Edge Functions)
+- **Adapter:** [@sveltejs/adapter-vercel](https://github.com/sveltejs/kit/tree/main/packages/adapter-vercel) (Vercel Node.js 24 Serverless Functions, plus optional `@sveltejs/adapter-node` via `DEPLOY_TARGET=node`)
 - **Styling & CSS:** [Tailwind CSS v4](https://tailwindcss.com/) with CRT scanline aesthetics
 - **UI Architecture:** Svelte 5 Micro-Components (`<TelemetryTile>`, `<MetricRow>`, `<CyberMeter>`, `<Badge>`) with `tailwind-variants` & [Yaxa](https://github.com/FuntionalFrost/yaxa) v2.13.0 integration
 - **Icons:** [@lucide/svelte](https://lucide.dev/) (Tree-shakeable inline SVG icons)
 - **Validation & Schemas:** [Zod](https://zod.dev/) v4
-- **Deployment Platform:** [Vercel](https://vercel.com/) (Edge Functions & Node.js Serverless Functions)
+- **Deployment Platform:** [Vercel](https://vercel.com/) (Node.js 24 Serverless Functions) / Node.js Container (`DEPLOY_TARGET=node`)
 
 ---
 
@@ -135,7 +135,7 @@ Deploying `edge-telemetry-bench` is zero-config via direct Git integration with 
 
 ## Continuous Integration (CI)
 
-A lightweight GitHub Actions pipeline ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)) automatically runs on every push and pull request to verify code quality and type correctness using [`pnpm/action-setup`](https://github.com/pnpm/action-setup) with Node.js 24:
+A lightweight GitHub Actions pipeline ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)) automatically runs on every push and pull request to `main` using [`pnpm/setup@v3`](https://github.com/pnpm/setup) to verify code quality and build correctness:
 
 - `pnpm lint`: Code style and ESLint validation
 - `pnpm check`: Svelte 5 and TypeScript type diagnostics

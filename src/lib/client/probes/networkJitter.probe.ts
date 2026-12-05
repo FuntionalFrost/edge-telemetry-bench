@@ -29,11 +29,19 @@ export const networkJitterProbe: ClientProbe<'networkJitter'> = {
 				});
 				samples.push(performance.now() - start);
 			} catch {
-				// Fallback to minimal latency estimate if offline
-				samples.push(10 + Math.random() * 5);
+				// Exclude timed-out or failed requests instead of injecting synthetic latency
 			} finally {
 				clearTimeout(timeoutId);
 			}
+		}
+
+		if (samples.length === 0) {
+			return {
+				pingJitterMs: -1,
+				minPingMs: -1,
+				maxPingMs: -1,
+				packetStability: 'Unreachable'
+			};
 		}
 
 		const minPing = Math.min(...samples);
@@ -46,7 +54,8 @@ export const networkJitterProbe: ClientProbe<'networkJitter'> = {
 		}
 		const jitter = samples.length > 1 ? totalDelta / (samples.length - 1) : 0;
 
-		let packetStability: 'Ultra Stable' | 'Low Jitter' | 'Moderate Variance' | 'High Jitter' =
+		let packetStability:
+			'Ultra Stable' | 'Low Jitter' | 'Moderate Variance' | 'High Jitter' | 'Unreachable' =
 			'Ultra Stable';
 		if (jitter > 30) packetStability = 'High Jitter';
 		else if (jitter > 12) packetStability = 'Moderate Variance';

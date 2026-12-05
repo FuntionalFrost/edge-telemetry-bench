@@ -24,17 +24,17 @@ export const networkInfoProbe: ClientProbe<'connection'> = {
 
 		if (!conn) {
 			return {
-				effectiveType: 'Direct / Unmetered',
-				downlinkMb: 10,
-				rttMs: 25,
+				effectiveType: 'Unsupported API',
+				downlinkMb: -1,
+				rttMs: -1,
 				saveData: false
 			};
 		}
 
 		return {
 			effectiveType: (conn.effectiveType || '4g').toUpperCase(),
-			downlinkMb: typeof conn.downlink === 'number' ? Math.round(conn.downlink * 10) / 10 : 10,
-			rttMs: typeof conn.rtt === 'number' ? conn.rtt : 25,
+			downlinkMb: typeof conn.downlink === 'number' ? Math.round(conn.downlink * 10) / 10 : -1,
+			rttMs: typeof conn.rtt === 'number' ? conn.rtt : -1,
 			saveData: Boolean(conn.saveData)
 		};
 	}

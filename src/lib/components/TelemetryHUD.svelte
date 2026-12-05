@@ -135,8 +135,10 @@
 			>
 			<span
 				>DNS: <strong class="text-orange-300"
-					>{telemetryEngine.telemetry.multiEgressMatrix?.cloudflareDnsMs
-						? `${telemetryEngine.telemetry.multiEgressMatrix.cloudflareDnsMs}ms`
+					>{telemetryEngine.telemetry.multiEgressMatrix
+						? telemetryEngine.telemetry.multiEgressMatrix.cloudflareDnsMs > 0
+							? `${telemetryEngine.telemetry.multiEgressMatrix.cloudflareDnsMs}ms`
+							: 'TIMEOUT'
 						: '--'}</strong
 				></span
 			>
@@ -182,7 +184,7 @@
 			>
 			<span
 				>Reflow: <strong class="text-orange-300"
-					>{telemetryEngine.telemetry.client?.layoutThrashing?.opsPerSec
+					>{telemetryEngine.telemetry.client?.layoutThrashing?.opsPerSec !== undefined
 						? `${telemetryEngine.telemetry.client.layoutThrashing.opsPerSec} ops/s`
 						: '--'}</strong
 				></span

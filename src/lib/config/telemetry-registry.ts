@@ -84,7 +84,9 @@ export function formatGpuRenderer(str: string): string {
 
 export function getJitterStabilityClass(rating: string): string {
 	const lower = rating.toLowerCase();
-	if (lower.includes('high') || lower.includes('crit')) return 'text-rose-400 font-semibold';
+	if (lower.includes('high') || lower.includes('crit') || lower.includes('unreach')) {
+		return 'text-rose-400 font-semibold';
+	}
 	if (lower.includes('mod')) return 'text-amber-300 font-semibold';
 	return 'text-emerald-300 font-semibold';
 }
@@ -600,7 +602,7 @@ export const STANDARD_VECTORS: AnyVectorDef[] = [
 				getValue: (d) => `${d.writeLatencyMs.toFixed(2)} ms`,
 				valueClass: 'text-zinc-200',
 				shouldRender: (d) => d.hasDiskAccess,
-				tooltip: 'Synchronous disk write and flush latency for a 256KB payload.'
+				tooltip: 'Async temp file write and cleanup latency for a 256KB payload.'
 			}
 		],
 		meter: {
@@ -655,25 +657,29 @@ export const STANDARD_VECTORS: AnyVectorDef[] = [
 		fields: [
 			{
 				label: 'Cloudflare (1.1.1.1)',
-				getValue: (d) => `${d.cloudflareDnsMs} ms`,
-				valueClass: 'text-orange-300 font-semibold',
+				getValue: (d) => (d.cloudflareDnsMs > 0 ? `${d.cloudflareDnsMs} ms` : 'TIMEOUT'),
+				valueClass: (d) =>
+					d.cloudflareDnsMs > 0 ? 'text-orange-300 font-semibold' : 'text-rose-400 font-semibold',
 				tooltip: 'Concurrent HEAD resolution latency to Cloudflare 1.1.1.1 DNS.'
 			},
 			{
 				label: 'Google (8.8.8.8)',
-				getValue: (d) => `${d.googleDnsMs} ms`,
-				valueClass: 'text-sky-300 font-semibold',
+				getValue: (d) => (d.googleDnsMs > 0 ? `${d.googleDnsMs} ms` : 'TIMEOUT'),
+				valueClass: (d) =>
+					d.googleDnsMs > 0 ? 'text-sky-300 font-semibold' : 'text-rose-400 font-semibold',
 				tooltip: 'Concurrent HEAD resolution latency to Google 8.8.8.8 DNS.'
 			},
 			{
 				label: 'Quad9 (9.9.9.9)',
-				getValue: (d) => `${d.quad9DnsMs} ms`,
-				valueClass: 'text-purple-300 font-semibold',
+				getValue: (d) => (d.quad9DnsMs > 0 ? `${d.quad9DnsMs} ms` : 'TIMEOUT'),
+				valueClass: (d) =>
+					d.quad9DnsMs > 0 ? 'text-purple-300 font-semibold' : 'text-rose-400 font-semibold',
 				tooltip: 'Concurrent HEAD resolution latency to Quad9 9.9.9.9 DNS.'
 			}
 		],
 		meter: {
-			getValue: (d) => Math.max(5, Math.min(100, 100 - (d.cloudflareDnsMs || 40))),
+			getValue: (d) =>
+				d.cloudflareDnsMs > 0 ? Math.max(5, Math.min(100, Math.round(100 - d.cloudflareDnsMs))) : 0,
 			max: 100,
 			variant: 'cyan',
 			label: 'DNS Mesh Latency Index'
@@ -732,7 +738,8 @@ export const STANDARD_VECTORS: AnyVectorDef[] = [
 				label: 'Event Loop Lag',
 				getValue: (d) => `${d.eventLoopLagMs.toFixed(3)} ms`,
 				valueClass: 'text-emerald-300 font-semibold',
-				tooltip: 'Microtask queue scheduling lag indicating main thread CPU contention.'
+				tooltip:
+					'Macrotask timer (setTimeout 0) scheduling lag indicating main thread CPU contention.'
 			},
 			{
 				label: 'Sync 20ms Burn',
@@ -847,19 +854,21 @@ export const STANDARD_VECTORS: AnyVectorDef[] = [
 			},
 			{
 				label: 'Downlink Speed',
-				getValue: (d) => `${d.downlinkMb} MB/s`,
-				valueClass: 'text-emerald-300 font-semibold',
-				tooltip: 'Estimated downlink bandwidth throughput provided by Network Information API.'
+				getValue: (d) => (d.downlinkMb >= 0 ? `${d.downlinkMb} Mbps` : 'Unsupported'),
+				valueClass: (d) =>
+					d.downlinkMb >= 0 ? 'text-emerald-300 font-semibold' : 'text-zinc-500 font-semibold',
+				tooltip:
+					'Estimated downlink bandwidth throughput (Mbps) provided by Network Information API.'
 			},
 			{
 				label: 'Client RTT',
-				getValue: (d) => `${d.rttMs} ms`,
-				valueClass: 'text-zinc-200',
+				getValue: (d) => (d.rttMs >= 0 ? `${d.rttMs} ms` : 'Unsupported'),
+				valueClass: (d) => (d.rttMs >= 0 ? 'text-zinc-200' : 'text-zinc-500'),
 				tooltip: 'Estimated round-trip time latency for client connection.'
 			}
 		],
 		meter: {
-			getValue: (d) => Math.min(100, Math.round((d.downlinkMb || 10) * 8)),
+			getValue: (d) => (d.downlinkMb >= 0 ? Math.min(100, Math.round(d.downlinkMb * 8)) : 0),
 			max: 100,
 			variant: 'cyan',
 			label: 'Downlink Saturation'
@@ -949,14 +958,15 @@ export const STANDARD_VECTORS: AnyVectorDef[] = [
 		fields: [
 			{
 				label: 'Ping Jitter',
-				getValue: (d) => `${d.pingJitterMs} ms`,
-				valueClass: 'text-sky-300 font-semibold',
-				tooltip: 'Standard deviation of packet round-trip times across multi-sample ping sweep.'
+				getValue: (d) => (d.pingJitterMs >= 0 ? `${d.pingJitterMs} ms` : 'TIMEOUT'),
+				valueClass: (d) =>
+					d.pingJitterMs >= 0 ? 'text-sky-300 font-semibold' : 'text-rose-400 font-semibold',
+				tooltip: 'Mean sequential round-trip delta across 4 HEAD ping samples.'
 			},
 			{
 				label: 'Ping Range',
-				getValue: (d) => `${d.minPingMs} - ${d.maxPingMs} ms`,
-				valueClass: 'text-zinc-200',
+				getValue: (d) => (d.minPingMs >= 0 ? `${d.minPingMs} - ${d.maxPingMs} ms` : 'Unreachable'),
+				valueClass: (d) => (d.minPingMs >= 0 ? 'text-zinc-200' : 'text-rose-400'),
 				tooltip: 'Minimum and maximum recorded ping round-trip times.'
 			},
 			{
@@ -967,9 +977,12 @@ export const STANDARD_VECTORS: AnyVectorDef[] = [
 			}
 		],
 		meter: {
-			getValue: (d) => Math.max(10, Math.min(100, Math.round(100 - d.pingJitterMs * 10))),
+			getValue: (d) =>
+				d.pingJitterMs >= 0
+					? Math.max(10, Math.min(100, Math.round(100 - d.pingJitterMs * 10)))
+					: 0,
 			max: 100,
-			variant: 'cyan',
+			variant: (d) => (d.pingJitterMs >= 0 ? 'cyan' : 'rose'),
 			label: 'Line Stability Index'
 		}
 	}),
@@ -1085,7 +1098,7 @@ export const STANDARD_VECTORS: AnyVectorDef[] = [
 				label: 'Benchmark Run',
 				getValue: (d) => `${d.totalBenchmarkMs} ms`,
 				valueClass: 'text-zinc-300',
-				tooltip: 'Total duration for 50 forced layout calculation benchmark iterations.'
+				tooltip: 'Total duration for 80 forced layout calculation benchmark iterations.'
 			}
 		],
 		meter: {
