@@ -3,6 +3,14 @@ import { diagnosticStreamChunkSchema } from '#lib/types.js';
 import { z } from 'zod';
 import type { RequestHandler } from './$types';
 
+export const HEAD: RequestHandler = () =>
+	new Response(null, {
+		status: 204,
+		headers: {
+			'Cache-Control': 'no-store, no-cache, must-revalidate'
+		}
+	});
+
 export const GET: RequestHandler = async ({ request }) => {
 	const { readable, writable } = new TransformStream();
 	const writer = writable.getWriter();

@@ -39,7 +39,7 @@ The dashboard continuously streams and analyzes **27 vectors** across 6 domain c
 | **08** | **State Pollution Bleed**     | Security & Spectre  | Isolate context bleed (`DIRTY HEAP` vs `PURE ISOLATE`), assigned per-request token       |
 | **09** | **Engine JIT Privileges**     | Security & Spectre  | Dynamic code evaluation (`eval` / `Function()`) permissions and execution speed          |
 | **10** | **Entropy Harvest Speed**     | WebCrypto & Entropy | CSPRNG throughput rate (`MB/s`), sub-millisecond entropy harvest latency (`µs`)          |
-| **11** | **WASM Sandbox Bounds**       | Security & Spectre  | Dynamic WASM compilation permissions, JIT compile latency (`compileDurationMs`)          |
+| **11** | **WASM Sandbox Bounds**       | Security & Spectre  | Dynamic WASM compilation, compile latency (`compileDurationMs`), WASM memory (`MB`)      |
 | **12** | **Serialization Stress**      | Server Isolates     | JSON throughput (`MB/s`), structured clone latency, payload scale (`KB`)                 |
 | **13** | **Ephemeral Disk Medium**     | Server Isolates     | Local container filesystem state (`/tmp`), storage medium, 256KB write latency           |
 | **14** | **Outbound Egress Pipeline**  | Egress & DNS        | Outbound internet egress firewall status (`OPEN` vs `FIREWALLED`), gateway ping RTT      |

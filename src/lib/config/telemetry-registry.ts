@@ -510,7 +510,7 @@ export const STANDARD_VECTORS: AnyVectorDef[] = [
 		domain: 'security',
 		icon: CircuitBoard,
 		variant: 'security',
-		selector: (s) => s.wasm,
+		selector: (s) => (s.wasm ? { ...s.wasm, memory: s.memory } : null),
 		fields: [
 			{
 				label: 'Compilation',
@@ -526,6 +526,16 @@ export const STANDARD_VECTORS: AnyVectorDef[] = [
 				valueClass: 'text-indigo-300 font-semibold',
 				shouldRender: (d) => d.allowed,
 				tooltip: 'JIT compilation duration for standard WASM binary module.'
+			},
+			{
+				label: 'WASM Memory',
+				getValue: (d) => `${d.memory!.MaxSafeWasmAllocationMb} MB`,
+				valueClass: (d) =>
+					d.memory!.MaxSafeWasmAllocationMb > 0
+						? 'text-cyan-300 font-semibold'
+						: 'text-rose-300 font-semibold',
+				shouldRender: (d) => d.memory !== null,
+				tooltip: 'Verified linear WebAssembly.Memory allocation probed inside the runtime sandbox.'
 			}
 		],
 		meter: {

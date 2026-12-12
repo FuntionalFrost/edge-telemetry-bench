@@ -17,10 +17,22 @@ export const cloudMetadataProbe: DiagnosticProbe<'cloudMetadata'> = {
 			platform = 'Vercel Serverless / Edge Platform';
 			region =
 				env.VERCEL_REGION || headers.get('x-vercel-id')?.split('::')[0] || 'Auto Edge Region';
+		} else if (env.RENDER || env.RENDER_SERVICE_ID || env.RENDER_EXTERNAL_HOSTNAME) {
+			platform = 'Render Cloud Container';
+			region = env.RENDER_REGION || 'render-global';
+		} else if (env.FLY_APP_NAME || env.FLY_REGION) {
+			platform = 'Fly.io MicroVM';
+			region = env.FLY_REGION || 'fly-global';
+		} else if (env.RAILWAY_ENVIRONMENT || env.RAILWAY_PROJECT_ID) {
+			platform = 'Railway Cloud Container';
+			region = env.RAILWAY_REGION || 'railway-global';
 		} else if (env.AWS_REGION || env.AWS_EXECUTION_ENV) {
 			platform = 'AWS Lambda / Hypervisor';
 			region = env.AWS_REGION || 'aws-global';
-		} else if (headers.has('cf-ray') || 'WebSocketPair' in globalThis) {
+		} else if (
+			'WebSocketPair' in globalThis ||
+			(headers.has('cf-ray') && typeof process === 'undefined')
+		) {
 			platform = 'Cloudflare Workers / v8 Isolate';
 			region = headers.get('cf-ray')?.split('-')[1] || 'cf-edge';
 		} else if ('Deno' in globalThis) {
