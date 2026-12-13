@@ -2,7 +2,7 @@
 	import { tv, type VariantProps } from 'yaxa-svelte';
 
 	export const telemetryTileVariants = tv({
-		base: 'group relative flex flex-col justify-between rounded-lg border border-white/12 bg-[#06080e]/96 p-5 shadow-xl transition-colors transition-shadow duration-150 hover:shadow-2xl border-l-2 cursor-pointer yaxa-surface-elevated active:brightness-125 select-none',
+		base: 'group relative flex flex-col justify-between rounded-lg border border-white/12 bg-[#06080e]/96 p-5 shadow-xl transition-colors transition-shadow duration-150 hover:shadow-2xl border-l-2 yaxa-surface-elevated',
 		variants: {
 			variant: {
 				default:
@@ -95,35 +95,12 @@
 	// Provide domain category to all nested MetricRows
 	setContext('tileDomain', () => variant);
 
-	let isClicked = $state(false);
-	let clickTimer: ReturnType<typeof setTimeout> | undefined;
-
-	function handleTileClick() {
-		isClicked = true;
-		if (clickTimer) clearTimeout(clickTimer);
-		clickTimer = setTimeout(() => {
-			isClicked = false;
-		}, 450);
-	}
-
 	let tileClass = $derived(telemetryTileVariants({ variant, class: className }));
 	let resolvedIconClass = $derived(iconClass ?? tileIconColorMap[variant ?? 'default']);
 	let resolvedPodClass = $derived(tileIconPodMap[variant ?? 'default']);
 </script>
 
-<div
-	role="button"
-	tabindex="0"
-	aria-label={title}
-	class="{tileClass} {isClicked ? 'ring-1 ring-white/40 ring-offset-1 ring-offset-black' : ''}"
-	onclick={handleTileClick}
-	onkeydown={(e) => {
-		if (e.key === 'Enter' || e.key === ' ') {
-			e.preventDefault();
-			handleTileClick();
-		}
-	}}
->
+<section aria-label={title} class={tileClass}>
 	<!-- Card Header -->
 	<div class="mb-3 flex items-center justify-between border-b border-white/8 pb-2.5">
 		<h4 class="font-mono text-[11px] font-semibold tracking-wider text-zinc-100 uppercase">
@@ -160,4 +137,4 @@
 			{@render children()}
 		</div>
 	{/if}
-</div>
+</section>

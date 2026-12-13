@@ -75,9 +75,18 @@ export function formatClockPrecision(ms: number): string {
 
 export function formatGpuRenderer(str: string): string {
 	if (!str) return 'Unknown';
-	const match = str.match(/ANGLE \(([^,]+),\s*([^,]+?)(?:\s+Direct3D|\s+OpenGL|\s+Vulkan|\))/i);
-	if (match) {
-		return `${match[1].trim()} ${match[2].trim()}`;
+	const angleMatch = str.match(/^ANGLE \(([^,]+),\s*(.+)\)$/i);
+	if (angleMatch) {
+		const vendor = angleMatch[1].trim();
+		const model = angleMatch[2]
+			.split(',')[0]!
+			.replace(/\s*\(0x[0-9a-f]+\)/gi, '')
+			.replace(/\s+(?:Direct3D\d*|OpenGL|Vulkan|Metal|D3D\d*).*$/i, '')
+			.trim();
+		const combined = model.toLowerCase().startsWith(vendor.toLowerCase())
+			? model
+			: `${vendor} ${model}`;
+		return combined.length > 28 ? combined.slice(0, 26) + '…' : combined;
 	}
 	return str.length > 28 ? str.slice(0, 26) + '…' : str;
 }
