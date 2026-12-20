@@ -74,7 +74,7 @@ The dashboard continuously streams and analyzes **27 vectors** across 6 domain c
 - **Framework:** [SvelteKit](https://kit.svelte.dev/) (Svelte 5 Runes API)
 - **Adapter:** [@sveltejs/adapter-vercel](https://github.com/sveltejs/kit/tree/main/packages/adapter-vercel) (Vercel Node.js 24 Serverless Functions, plus optional `@sveltejs/adapter-node` via `DEPLOY_TARGET=node`)
 - **Styling & CSS:** [Tailwind CSS v4](https://tailwindcss.com/) with CRT scanline aesthetics
-- **UI Architecture:** Svelte 5 Micro-Components (`<TelemetryTile>`, `<MetricRow>`, `<CyberMeter>`, `<Badge>`) with `tailwind-variants` & [Yaxa](https://github.com/FuntionalFrost/yaxa) v2.13.0 integration
+- **UI Architecture:** Svelte 5 Micro-Components (`<TelemetryTile>`, `<MetricRow>`, `<CyberMeter>`, `<Badge>`) with `tailwind-variants` & [Yaxa](https://github.com/FuntionalFrost/yaxa) v2.18.0 integration
 - **Icons:** [@lucide/svelte](https://lucide.dev/) (Tree-shakeable inline SVG icons)
 - **Validation & Schemas:** [Zod](https://zod.dev/) v4
 - **Deployment Platform:** [Vercel](https://vercel.com/) (Node.js 24 Serverless Functions) / Node.js Container (`DEPLOY_TARGET=node`)
@@ -111,8 +111,11 @@ Open `http://localhost:5173` to view the live dashboard.
 Builds use `@sveltejs/adapter-vercel` and output directly to `.vercel/output`:
 
 ```bash
-# Standard production build for Vercel
+# Standard production build for Vercel (.vercel/output)
 pnpm build
+
+# Standalone Node.js server build (Render, Docker, or bare Node)
+DEPLOY_TARGET=node pnpm build
 
 # Local preview of the build
 pnpm preview
@@ -139,6 +142,7 @@ A lightweight GitHub Actions pipeline ([`.github/workflows/ci.yml`](.github/work
 
 - `pnpm lint`: Code style and ESLint validation
 - `pnpm check`: Svelte 5 and TypeScript type diagnostics
+- `pnpm test`: Unit tests via Vitest
 - `pnpm build`: Production build bundle verification
 
 ---

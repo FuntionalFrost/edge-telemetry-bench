@@ -26,6 +26,7 @@ import type {
 import { diagnosticStreamChunkSchema } from '#lib/types.js';
 import { SvelteDate } from 'svelte/reactivity';
 import { toast } from 'yaxa-svelte';
+import { siteConfig } from '../../site.config';
 
 export interface TelemetryState {
 	identity: IdentityChunk | null;
@@ -96,6 +97,7 @@ export class TelemetryEngine {
 	autoPoll = $state(false);
 	copied = $state(false);
 	autoPollTimer: ReturnType<typeof setInterval> | null = null;
+	private abortController: AbortController | null = null;
 
 	constructor() {
 		if (typeof document !== 'undefined') {
@@ -197,12 +199,19 @@ export class TelemetryEngine {
 		);
 	}
 
+	abort() {
+		this.abortController?.abort();
+	}
+
 	async launch() {
 		if (this.streamActive) return;
 
 		this.streamActive = true;
 		this.streamHaltedUnexpectedly = false;
 		this.errorMessage = null;
+
+		const controller = new AbortController();
+		this.abortController = controller;
 
 		// Reset server telemetry state
 		this.telemetry = {
@@ -216,7 +225,7 @@ export class TelemetryEngine {
 		const startTime = performance.now();
 
 		try {
-			const response = await fetch('/api/diagnostics');
+			const response = await fetch('/api/diagnostics', { signal: controller.signal });
 			if (!response.body) {
 				throw new Error('Readable stream not supported by runtime gateway');
 			}
@@ -257,11 +266,15 @@ export class TelemetryEngine {
 				}
 			}
 		} catch (e) {
+			if (e instanceof Error && e.name === 'AbortError') return;
 			console.error('Telemetry Interruption Matrix:', e);
 			this.streamHaltedUnexpectedly = true;
 			this.errorMessage =
 				e instanceof Error ? e.message : 'Isolate execution terminated unexpectedly';
 		} finally {
+			if (this.abortController === controller) {
+				this.abortController = null;
+			}
 			this.streamActive = false;
 		}
 	}
@@ -287,7 +300,7 @@ export class TelemetryEngine {
 
 		const payload = {
 			timestamp: new SvelteDate().toISOString(),
-			suite: 'Edge Telemetry Bench v0.1.0',
+			suite: `Edge Telemetry Bench v${siteConfig.version ?? '0.1.0'}`,
 			gatewayLatencyMs: this.networkLatency,
 			platform: this.telemetry.cloudMetadata?.platform ?? 'Unknown',
 			region: this.telemetry.cloudMetadata?.region ?? 'Unknown',

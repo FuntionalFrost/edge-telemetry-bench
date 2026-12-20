@@ -48,9 +48,10 @@
 
 		<div class="flex h-full flex-col justify-end">
 			<button
+				type="button"
 				onclick={() => telemetryEngine.launch()}
 				disabled={telemetryEngine.streamActive}
-				class="flex w-full cursor-pointer items-center justify-between rounded-lg border border-cyan-500/40 bg-cyan-500/15 px-4 py-3 font-mono text-xs font-semibold text-cyan-300 shadow-[0_0_20px_rgba(6,182,212,0.2)] transition-shadow duration-150 hover:border-cyan-400 hover:bg-cyan-500/25 active:brightness-125 disabled:cursor-not-allowed disabled:opacity-50"
+				class="flex w-full cursor-pointer items-center justify-between rounded-lg border border-cyan-500/40 bg-cyan-500/15 px-4 py-3 font-mono text-xs font-semibold text-cyan-300 shadow-[0_0_20px_rgba(6,182,212,0.2)] transition-shadow duration-150 hover:border-cyan-400 hover:bg-cyan-500/25 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-400 active:brightness-125 disabled:cursor-not-allowed disabled:opacity-50"
 			>
 				<span class="flex items-center gap-2">
 					<Sparkles size={14} class="text-cyan-400" />
@@ -78,7 +79,7 @@
 							description: `Switched palette to ${p.id}`
 						});
 					}}
-					class="flex cursor-pointer items-center gap-1.5 rounded border px-2 py-0.5 font-mono text-[10px] font-semibold transition-shadow duration-150 active:brightness-125 {theme.accent ===
+					class="flex cursor-pointer items-center gap-1.5 rounded border px-2 py-0.5 font-mono text-[10px] font-semibold transition-shadow duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-400 active:brightness-125 {theme.accent ===
 					p.id
 						? 'border-white/50 bg-white/15 text-white shadow-[0_0_10px_rgba(255,255,255,0.25)]'
 						: 'border-white/10 bg-black/40 text-zinc-400 hover:border-white/20 hover:text-zinc-200'}"

@@ -36,7 +36,9 @@
 		"check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
 		"check:watch": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --watch",
 		"lint": "prettier --check . && eslint .",
-		"format": "prettier --write ."
+		"format": "prettier --write .",
+		"test": "vitest run",
+		"test:watch": "vitest"
 	},
 	"devDependencies": {
 		"@eslint/js": "^10.0.1",
@@ -56,13 +58,15 @@
 		"prettier-plugin-svelte": "^4.1.0",
 		"svelte": "^5.57.0",
 		"svelte-check": "^4.7.6",
+		"tailwind-variants": "^4.1.0",
 		"tailwindcss": "^4.3.3",
 		"typescript": "^6.0.3",
 		"typescript-eslint": "^8.72.1",
-		"vite": "^8.3.0"
+		"vite": "^8.3.0",
+		"vitest": "^5.1.2"
 	},
 	"dependencies": {
-		"yaxa-svelte": "2.13.0",
+		"yaxa-svelte": "2.18.0",
 		"zod": "^4.6.5"
 	},
 	"imports": {
