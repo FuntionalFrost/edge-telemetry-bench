@@ -79,8 +79,9 @@
 					] ?? domainBorderMap.default}"
 				>
 					<div class="mb-1.5 flex items-center justify-between gap-3 border-b border-white/10 pb-1">
-						<span class="text-[10px] font-bold tracking-wider text-zinc-100 uppercase">{label}</span
-						>
+						<span class="text-[10px] font-bold tracking-wider text-zinc-100 uppercase">
+							{label}
+						</span>
 						<span
 							class="rounded border px-1.5 py-0.2 text-[9px] font-semibold tracking-wider uppercase {domainBadgeMap[
 								domain

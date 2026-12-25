@@ -15,9 +15,9 @@
 			>
 				<Satellite size={13} /> Runtime Host
 			</span>
-			<span class="text-[11px] font-bold text-emerald-300"
-				>{telemetryEngine.telemetry.cloudMetadata?.region ?? 'Local'}</span
-			>
+			<span class="text-[11px] font-bold text-emerald-300">
+				{telemetryEngine.telemetry.cloudMetadata?.region ?? 'Local'}
+			</span>
 		</div>
 		<div
 			class="mt-2 truncate text-xs font-semibold text-white"
@@ -28,18 +28,18 @@
 		<div
 			class="mt-2 flex items-center justify-between border-t border-white/5 pt-1.5 text-[10px] text-zinc-400"
 		>
-			<span
-				>Arch: <strong class="text-zinc-200"
-					>{telemetryEngine.telemetry.cloudMetadata?.architecture ?? 'x64'}</strong
-				></span
-			>
-			<span
-				>Heap: <strong class="font-medium text-teal-300"
-					>{telemetryEngine.telemetry.isolateLifecycle
+			<span>
+				Arch: <strong class="text-zinc-200">
+					{telemetryEngine.telemetry.cloudMetadata?.architecture ?? 'x64'}
+				</strong>
+			</span>
+			<span>
+				Heap: <strong class="font-medium text-teal-300">
+					{telemetryEngine.telemetry.isolateLifecycle
 						? `${telemetryEngine.telemetry.isolateLifecycle.heapUsedMb} MB`
-						: '--'}</strong
-				></span
-			>
+						: '--'}
+				</strong>
+			</span>
 		</div>
 	</div>
 
@@ -67,35 +67,37 @@
 				class={telemetryEngine.telemetry.spectrePrimitives?.hasSharedArrayBuffer
 					? 'font-bold text-rose-300'
 					: 'font-bold text-emerald-300'}
-				>{telemetryEngine.telemetry.spectrePrimitives
+			>
+				{telemetryEngine.telemetry.spectrePrimitives
 					? telemetryEngine.telemetry.spectrePrimitives.hasSharedArrayBuffer
 						? 'Exposed'
 						: 'Protected'
-					: '--'}</span
-			>
+					: '--'}
+			</span>
 		</div>
 		<div
 			class="mt-2 flex items-center justify-between border-t border-white/5 pt-1.5 text-[10px] text-zinc-400"
 		>
-			<span
-				>Clock: <strong class="text-zinc-200"
-					>{telemetryEngine.telemetry.clock
+			<span>
+				Clock: <strong class="text-zinc-200">
+					{telemetryEngine.telemetry.clock
 						? `${telemetryEngine.telemetry.clock.minIncrementMs.toFixed(4)}ms`
-						: '--'}</strong
-				></span
-			>
-			<span
-				>Bleed: <strong
+						: '--'}
+				</strong>
+			</span>
+			<span>
+				Bleed: <strong
 					class={telemetryEngine.telemetry.contextLeak?.contextIsPolluted
 						? 'font-bold text-rose-300'
 						: 'font-bold text-emerald-300'}
-					>{telemetryEngine.telemetry.contextLeak
+				>
+					{telemetryEngine.telemetry.contextLeak
 						? telemetryEngine.telemetry.contextLeak.contextIsPolluted
 							? 'DIRTY'
 							: 'PURE'
-						: '--'}</strong
-				></span
-			>
+						: '--'}
+				</strong>
+			</span>
 		</div>
 	</div>
 
@@ -107,41 +109,42 @@
 			<span class="flex items-center gap-1.5 font-semibold tracking-wider text-cyan-400 uppercase">
 				<Globe size={13} /> Network Mesh
 			</span>
-			<span class="text-[11px] font-bold text-cyan-300"
-				>{telemetryEngine.telemetry.surveillance
+			<span class="text-[11px] font-bold text-cyan-300">
+				{telemetryEngine.telemetry.surveillance
 					? `${telemetryEngine.telemetry.surveillance.anonymityScore}/100`
-					: '--'}</span
-			>
+					: '--'}
+			</span>
 		</div>
 		<div class="mt-2 truncate text-xs font-semibold text-white">
-			IP: <span class="text-sky-300"
-				>{telemetryEngine.telemetry.surveillance?.clientIpHeaderLeaked ?? 'Probing...'}</span
-			>
+			IP: <span class="text-sky-300">
+				{telemetryEngine.telemetry.surveillance?.clientIpHeaderLeaked ?? 'Probing...'}
+			</span>
 		</div>
 		<div
 			class="mt-2 flex items-center justify-between border-t border-white/5 pt-1.5 text-[10px] text-zinc-400"
 		>
-			<span
-				>Egress: <strong
+			<span>
+				Egress: <strong
 					class={telemetryEngine.telemetry.egress?.outboundAccess
 						? 'text-emerald-300'
 						: 'text-rose-300'}
-					>{telemetryEngine.telemetry.egress
+				>
+					{telemetryEngine.telemetry.egress
 						? telemetryEngine.telemetry.egress.outboundAccess
 							? 'OPEN'
 							: 'BLOCKED'
-						: '--'}</strong
-				></span
-			>
-			<span
-				>DNS: <strong class="text-orange-300"
-					>{telemetryEngine.telemetry.multiEgressMatrix
+						: '--'}
+				</strong>
+			</span>
+			<span>
+				DNS: <strong class="text-orange-300">
+					{telemetryEngine.telemetry.multiEgressMatrix
 						? telemetryEngine.telemetry.multiEgressMatrix.cloudflareDnsMs > 0
 							? `${telemetryEngine.telemetry.multiEgressMatrix.cloudflareDnsMs}ms`
 							: 'TIMEOUT'
-						: '--'}</strong
-				></span
-			>
+						: '--'}
+				</strong>
+			</span>
 		</div>
 	</div>
 
@@ -155,40 +158,41 @@
 			>
 				<MonitorPlay size={13} /> Client Forensics
 			</span>
-			<span class="text-[11px] font-bold text-purple-300"
-				>{telemetryEngine.telemetry.client?.cores ?? '--'} Cores</span
-			>
+			<span class="text-[11px] font-bold text-purple-300">
+				{telemetryEngine.telemetry.client?.cores ?? '--'} Cores
+			</span>
 		</div>
 		<div class="mt-2 text-xs font-semibold text-white">
-			Render: <strong class="font-bold text-emerald-300"
-				>{telemetryEngine.telemetry.client?.frameTiming
+			Render: <strong class="font-bold text-emerald-300">
+				{telemetryEngine.telemetry.client?.frameTiming
 					? `${telemetryEngine.telemetry.client.frameTiming.realtimeFps} FPS`
-					: '--'}</strong
-			>
-			<span class="font-normal text-[10px] text-zinc-400"
-				>({telemetryEngine.telemetry.client?.frameTiming?.estimatedRefreshRateHz ?? 60}Hz)</span
-			>
+					: '--'}
+			</strong>
+			<span class="font-normal text-[10px] text-zinc-400">
+				({telemetryEngine.telemetry.client?.frameTiming?.estimatedRefreshRateHz ?? 60}Hz)
+			</span>
 		</div>
 		<div
 			class="mt-2 flex items-center justify-between border-t border-white/5 pt-1.5 text-[10px] text-zinc-400"
 		>
-			<span
-				>Long Tasks: <strong
+			<span>
+				Long Tasks: <strong
 					class={telemetryEngine.telemetry.client?.longTasks?.longTaskCount === 0
 						? 'text-emerald-300'
 						: 'text-rose-300'}
-					>{telemetryEngine.telemetry.client?.longTasks
+				>
+					{telemetryEngine.telemetry.client?.longTasks
 						? `${telemetryEngine.telemetry.client.longTasks.longTaskCount} blk`
-						: '--'}</strong
-				></span
-			>
-			<span
-				>Reflow: <strong class="text-orange-300"
-					>{telemetryEngine.telemetry.client?.layoutThrashing?.opsPerSec !== undefined
+						: '--'}
+				</strong>
+			</span>
+			<span>
+				Reflow: <strong class="text-orange-300">
+					{telemetryEngine.telemetry.client?.layoutThrashing?.opsPerSec !== undefined
 						? `${telemetryEngine.telemetry.client.layoutThrashing.opsPerSec} ops/s`
-						: '--'}</strong
-				></span
-			>
+						: '--'}
+				</strong>
+			</span>
 		</div>
 	</div>
 </section>

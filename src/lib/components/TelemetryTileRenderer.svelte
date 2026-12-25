@@ -22,7 +22,7 @@
 		{#each def.fields as field (field.label)}
 			{#if !field.shouldRender || field.shouldRender(data)}
 				{#if field.getBadge}
-					{@const badge = field.getBadge(data)}
+					{const badge = $derived(field.getBadge(data))}
 					<MetricRow label={field.label} tooltip={field.tooltip}>
 						<Badge variant={badge.variant}>
 							{badge.text}

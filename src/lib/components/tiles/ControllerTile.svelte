@@ -66,9 +66,9 @@
 
 	<!-- Tactical Theme Accent Switcher -->
 	<div class="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-white/8 pt-3">
-		<span class="font-mono text-[10px] uppercase tracking-wider text-zinc-400"
-			>Terminal Theme Accent</span
-		>
+		<span class="font-mono text-[10px] uppercase tracking-wider text-zinc-400">
+			Terminal Theme Accent
+		</span>
 		<div class="flex flex-wrap items-center gap-1.5">
 			{#each [{ id: 'sky', label: 'CYAN', color: 'bg-cyan-400' }, { id: 'emerald', label: 'MATRIX', color: 'bg-emerald-400' }, { id: 'amber', label: 'AMBER', color: 'bg-amber-400' }, { id: 'violet', label: 'SYNTH', color: 'bg-violet-400' }, { id: 'rose', label: 'RED ALERT', color: 'bg-rose-400' }, { id: 'indigo', label: 'QUANTUM', color: 'bg-indigo-400' }] as p (p.id)}
 				<button

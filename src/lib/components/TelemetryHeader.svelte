@@ -58,9 +58,9 @@
 
 			<span class="text-zinc-700">|</span>
 			<span class="font-mono text-[11px] text-zinc-300">
-				VECTORS: <strong class="font-bold text-white"
-					>{telemetryEngine.activeVectorCount}/{telemetryEngine.totalVectors}</strong
-				>
+				VECTORS: <strong class="font-bold text-white">
+					{telemetryEngine.activeVectorCount}/{telemetryEngine.totalVectors}
+				</strong>
 			</span>
 		</div>
 

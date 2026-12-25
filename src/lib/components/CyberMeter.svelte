@@ -109,7 +109,7 @@
 		class="flex h-2 w-full items-center gap-1 rounded bg-black/80 p-0.5 border border-white/15 shadow-[inset_0_1px_3px_rgba(0,0,0,0.8)]"
 	>
 		{#each Array.from({ length: segments }, (_, i) => i) as idx (idx)}
-			{@const isOn = idx < activeSegments}
+			{const isOn = $derived(idx < activeSegments)}
 			<div
 				class="h-full flex-1 rounded-[1px] transition-colors duration-150 {isOn
 					? `${resolved.on} ${resolved.glow} border-t border-white/40`
