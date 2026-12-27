@@ -1,5 +1,5 @@
+import adapterBun from '@sveltejs/adapter-bun';
 import adapterVercel from '@sveltejs/adapter-vercel';
-import adapterNode from '@sveltejs/adapter-node';
 
 import { sveltekit } from '@sveltejs/kit/vite';
 import { vitePreprocess } from '@sveltejs/vite-plugin-svelte';
@@ -7,7 +7,7 @@ import tailwindcss from '@tailwindcss/vite';
 import { yaxa } from 'yaxa-svelte/vite';
 import { defineConfig } from 'vite';
 
-const isNode = process.env.DEPLOY_TARGET === 'node';
+const isBun = process.env.DEPLOY_TARGET === 'bun';
 
 export default defineConfig({
 	plugins: [
@@ -17,7 +17,14 @@ export default defineConfig({
 			compilerOptions: {
 				runes: true
 			},
-			adapter: isNode ? adapterNode() : adapterVercel({ runtime: 'nodejs24.x' })
+			adapter: isBun
+				? adapterBun({
+						precompress: true,
+						serverOptions: {
+							idleTimeout: 30
+						}
+					})
+				: adapterVercel({ runtime: 'nodejs24.x' })
 		}),
 		yaxa()
 	]

@@ -72,12 +72,12 @@ The dashboard continuously streams and analyzes **27 vectors** across 6 domain c
 ## Tech Stack
 
 - **Framework:** [SvelteKit](https://kit.svelte.dev/) (Svelte 5 Runes API)
-- **Adapter:** [@sveltejs/adapter-vercel](https://github.com/sveltejs/kit/tree/main/packages/adapter-vercel) (Vercel Node.js 24 Serverless Functions, plus optional `@sveltejs/adapter-node` via `DEPLOY_TARGET=node`)
+- **Adapter:** [@sveltejs/adapter-vercel](https://github.com/sveltejs/kit/tree/main/packages/adapter-vercel) (Vercel Node.js 24 Serverless Functions) & [@sveltejs/adapter-bun](https://github.com/sveltejs/kit/tree/main/packages/adapter-bun) (`DEPLOY_TARGET=bun`)
 - **Styling & CSS:** [Tailwind CSS v4](https://tailwindcss.com/) with CRT scanline aesthetics
 - **UI Architecture:** Svelte 5 Micro-Components (`<TelemetryTile>`, `<MetricRow>`, `<CyberMeter>`, `<Badge>`) with `tailwind-variants` & [Yaxa](https://github.com/FuntionalFrost/yaxa) v2.18.5 integration
 - **Icons:** [@lucide/svelte](https://lucide.dev/) (Tree-shakeable inline SVG icons)
 - **Validation & Schemas:** [Zod](https://zod.dev/) v4
-- **Deployment Platform:** [Vercel](https://vercel.com/) (Node.js 24 Serverless Functions) / Node.js Container (`DEPLOY_TARGET=node`) / [Railway](https://railway.com/) (Bun JSC via [`Dockerfile.railway`](Dockerfile.railway))
+- **Deployment Platform:** [Vercel](https://vercel.com/) (Node.js 24 Serverless Functions) & [Railway](https://railway.com/) (Bun JSC via [`Dockerfile.railway`](Dockerfile.railway))
 
 ---
 
@@ -114,11 +114,8 @@ Builds use `@sveltejs/adapter-vercel` and output directly to `.vercel/output`:
 # Standard production build for Vercel (.vercel/output)
 pnpm build
 
-# Standalone Node.js server build (Render, Docker, or bare Node)
-DEPLOY_TARGET=node pnpm build
-
-# Railway (Bun JavaScriptCore runtime via Dockerfile.railway)
-# Uses DEPLOY_TARGET=node build executed under oven/bun:1-slim
+# Standalone Bun server build (Railway / Bun >= 1.4)
+DEPLOY_TARGET=bun bun run --bun build
 
 # Local preview of the build
 pnpm preview
