@@ -29,6 +29,8 @@ function clearPlatformEnv() {
 	}
 }
 
+const originalBun = (globalThis as { Bun?: unknown }).Bun;
+
 afterEach(() => {
 	for (const key of ENV_KEYS) {
 		if (originalEnv[key] === undefined) {
@@ -36,6 +38,11 @@ afterEach(() => {
 		} else {
 			process.env[key] = originalEnv[key];
 		}
+	}
+	if (originalBun === undefined) {
+		delete (globalThis as { Bun?: unknown }).Bun;
+	} else {
+		(globalThis as { Bun?: unknown }).Bun = originalBun;
 	}
 });
 
@@ -116,5 +123,26 @@ describe('cloudMetadataProbe', () => {
 		});
 
 		expect(result.platform).toBe('Standard V8 / Node.js Runtime');
+	});
+
+	it('detects Bun (JavaScriptCore) on Railway and standalone runtimes', async () => {
+		clearPlatformEnv();
+		(globalThis as { Bun?: { version: string } }).Bun = { version: '1.2.3' };
+
+		const standalone = await cloudMetadataProbe.run({
+			request: new Request('https://example.com')
+		});
+		expect(standalone.platform).toBe('Standard JSC / Bun Runtime');
+		expect(standalone.nodeVersion).toBe('Bun v1.2.3 (JSC)');
+
+		process.env.RAILWAY_ENVIRONMENT = 'production';
+		process.env.RAILWAY_REGION = 'us-west1';
+
+		const railway = await cloudMetadataProbe.run({
+			request: new Request('https://example.up.railway.app')
+		});
+		expect(railway.platform).toBe('Railway Cloud Container');
+		expect(railway.region).toBe('us-west1');
+		expect(railway.nodeVersion).toBe('Bun v1.2.3 (JSC)');
 	});
 });

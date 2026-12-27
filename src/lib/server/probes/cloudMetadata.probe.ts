@@ -40,8 +40,18 @@ export const cloudMetadataProbe: DiagnosticProbe<'cloudMetadata'> = {
 			region = env.DENO_REGION || 'deno-global';
 		}
 
-		const nodeVersion =
-			typeof process !== 'undefined' && process.version ? process.version : 'Edge V8 Engine';
+		const bunVersion =
+			'Bun' in globalThis ? (globalThis as { Bun?: { version?: string } }).Bun?.version : undefined;
+
+		if (bunVersion && platform === 'Standard V8 / Node.js Runtime') {
+			platform = 'Standard JSC / Bun Runtime';
+		}
+
+		const nodeVersion = bunVersion
+			? `Bun v${bunVersion} (JSC)`
+			: typeof process !== 'undefined' && process.version
+				? process.version
+				: 'Edge V8 Engine';
 		const architecture =
 			typeof process !== 'undefined' && process.arch
 				? `${process.platform} (${process.arch})`
